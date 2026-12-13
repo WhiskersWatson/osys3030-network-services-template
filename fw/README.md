@@ -26,7 +26,7 @@ Add the `*nat` table block before the `*filter` block:
 :POSTROUTING ACCEPT [0:0]
 
 # Forward traffic from LAN (ens19) out WAN (ens18)
--A POSTROUTING -s 10.<YourID>.0.0/24 -o ens18 -j MASQUERADE
+-A POSTROUTING -s 10.110.0.0/24 -o ens18 -j MASQUERADE
 
 # Commit the NAT rules
 COMMIT
@@ -43,7 +43,23 @@ sudo ufw default allow routed
 sudo ufw allow in on ens18 to any port 22 proto tcp comment 'SSH Admin'
 sudo ufw allow in on ens19 to any port 53 comment 'BIND9 DNS'
 sudo ufw allow in on ens19 to any port 67 proto udp comment 'Kea DHCP'
-
+To                         Action      From
+--                         ------      ----
+2222                       ALLOW       Anywhere
+80/tcp                     ALLOW       Anywhere
+53/tcp                     ALLOW       Anywhere
+5335                       ALLOW       Anywhere
+2222/tcp                   ALLOW       Anywhere
+80                         ALLOW       Anywhere
+53 on Lan                  ALLOW       Anywhere
+68/udp on Lan              ALLOW       Anywhere
+67/udp on Lan              ALLOW       Anywhere
+8080                       ALLOW       Anywhere
+Samba                      ALLOW       Anywhere
+161/udp on ens19           ALLOW       Anywhere
+514/tcp on ens19           ALLOW       Anywhere
+51820/udp                  ALLOW       Anywhere
+514/tcp on Lan             ALLOW       Anywhere
 # Enable UFW
 sudo ufw enable
 ```

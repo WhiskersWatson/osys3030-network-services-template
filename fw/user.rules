@@ -1,0 +1,93 @@
+*filter
+:ufw-user-input - [0:0]
+:ufw-user-output - [0:0]
+:ufw-user-forward - [0:0]
+:ufw-before-logging-input - [0:0]
+:ufw-before-logging-output - [0:0]
+:ufw-before-logging-forward - [0:0]
+:ufw-user-logging-input - [0:0]
+:ufw-user-logging-output - [0:0]
+:ufw-user-logging-forward - [0:0]
+:ufw-after-logging-input - [0:0]
+:ufw-after-logging-output - [0:0]
+:ufw-after-logging-forward - [0:0]
+:ufw-logging-deny - [0:0]
+:ufw-logging-allow - [0:0]
+:ufw-user-limit - [0:0]
+:ufw-user-limit-accept - [0:0]
+### RULES ###
+
+### tuple ### allow any 2222 0.0.0.0/0 any 0.0.0.0/0 in
+-A ufw-user-input -p tcp --dport 2222 -j ACCEPT
+-A ufw-user-input -p udp --dport 2222 -j ACCEPT
+
+### tuple ### allow tcp 80 0.0.0.0/0 any 0.0.0.0/0 in
+-A ufw-user-input -p tcp --dport 80 -j ACCEPT
+
+### tuple ### allow tcp 53 0.0.0.0/0 any 0.0.0.0/0 in
+-A ufw-user-input -p tcp --dport 53 -j ACCEPT
+
+### tuple ### allow any 5335 0.0.0.0/0 any 0.0.0.0/0 in
+-A ufw-user-input -p tcp --dport 5335 -j ACCEPT
+-A ufw-user-input -p udp --dport 5335 -j ACCEPT
+
+### tuple ### allow tcp 2222 0.0.0.0/0 any 0.0.0.0/0 in
+-A ufw-user-input -p tcp --dport 2222 -j ACCEPT
+
+### tuple ### allow any 80 0.0.0.0/0 any 0.0.0.0/0 in
+-A ufw-user-input -p tcp --dport 80 -j ACCEPT
+-A ufw-user-input -p udp --dport 80 -j ACCEPT
+
+### tuple ### allow any 53 0.0.0.0/0 any 0.0.0.0/0 in_Lan
+-A ufw-user-input -i Lan -p tcp --dport 53 -j ACCEPT
+-A ufw-user-input -i Lan -p udp --dport 53 -j ACCEPT
+
+### tuple ### allow udp 68 0.0.0.0/0 any 0.0.0.0/0 in_Lan comment=416c6c6f7720444843502066726f6d20636c69656e7473
+-A ufw-user-input -i Lan -p udp --dport 68 -j ACCEPT
+
+### tuple ### allow udp 67 0.0.0.0/0 any 0.0.0.0/0 in_Lan comment=416c6c6f7720444843502053657276657220696e
+-A ufw-user-input -i Lan -p udp --dport 67 -j ACCEPT
+
+### tuple ### allow any 8080 0.0.0.0/0 any 0.0.0.0/0 in
+-A ufw-user-input -p tcp --dport 8080 -j ACCEPT
+-A ufw-user-input -p udp --dport 8080 -j ACCEPT
+
+### tuple ### allow udp 137,138 0.0.0.0/0 any 0.0.0.0/0 Samba - in
+-A ufw-user-input -p udp -m multiport --dports 137,138 -j ACCEPT -m comment --comment 'dapp_Samba'
+
+### tuple ### allow tcp 139,445 0.0.0.0/0 any 0.0.0.0/0 Samba - in
+-A ufw-user-input -p tcp -m multiport --dports 139,445 -j ACCEPT -m comment --comment 'dapp_Samba'
+
+### tuple ### allow udp 161 0.0.0.0/0 any 0.0.0.0/0 in_ens19
+-A ufw-user-input -i ens19 -p udp --dport 161 -j ACCEPT
+
+### tuple ### allow tcp 514 0.0.0.0/0 any 0.0.0.0/0 in_ens19
+-A ufw-user-input -i ens19 -p tcp --dport 514 -j ACCEPT
+
+### tuple ### allow udp 51820 0.0.0.0/0 any 0.0.0.0/0 in
+-A ufw-user-input -p udp --dport 51820 -j ACCEPT
+
+### tuple ### route:allow any any 0.0.0.0/0 any 0.0.0.0/0 in_wg0!out_ens19
+-A ufw-user-forward -i wg0 -o ens19 -j ACCEPT
+
+### tuple ### allow tcp 514 0.0.0.0/0 any 0.0.0.0/0 in_Lan
+-A ufw-user-input -i Lan -p tcp --dport 514 -j ACCEPT
+
+### tuple ### allow any any 0.0.0.0/0 any 0.0.0.0/0 out
+-A ufw-user-output -j ACCEPT
+
+### END RULES ###
+
+### LOGGING ###
+-A ufw-after-logging-input -j LOG --log-prefix "[UFW BLOCK] " -m limit --limit 3/min --limit-burst 10
+-I ufw-logging-deny -m conntrack --ctstate INVALID -j RETURN -m limit --limit 3/min --limit-burst 10
+-A ufw-logging-deny -j LOG --log-prefix "[UFW BLOCK] " -m limit --limit 3/min --limit-burst 10
+-A ufw-logging-allow -j LOG --log-prefix "[UFW ALLOW] " -m limit --limit 3/min --limit-burst 10
+### END LOGGING ###
+
+### RATE LIMITING ###
+-A ufw-user-limit -m limit --limit 3/minute -j LOG --log-prefix "[UFW LIMIT BLOCK] "
+-A ufw-user-limit -j REJECT
+-A ufw-user-limit-accept -j ACCEPT
+### END RATE LIMITING ###
+COMMIT

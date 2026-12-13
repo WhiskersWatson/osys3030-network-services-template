@@ -1,0 +1,12 @@
+Include /etc/ssh/sshd_config.d/*.conf
+Port 2222
+AddressFamily inet
+PermitRootLogin no
+AuthorizedKeysFile	.ssh/authorized_keys .ssh/authorized_keys2
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+UsePAM no
+X11Forwarding yes
+PrintMotd no
+AcceptEnv LANG LC_* COLORTERM NO_COLOR
+Subsystem	sftp	/usr/lib/openssh/sftp-server

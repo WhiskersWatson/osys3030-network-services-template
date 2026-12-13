@@ -1,0 +1,13 @@
+# This is the network config written by 'subiquity'
+network:
+  ethernets:
+    ens19:
+      dhcp4: false
+      dhcp6: false
+      addresses:
+      - 10.110.0.250/23
+      mtu: 1500
+      match:
+        macaddress: bc:24:11:94:1f:48
+      set-name: Lan
+  version: 2

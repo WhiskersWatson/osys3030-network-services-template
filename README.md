@@ -11,7 +11,7 @@
 ## 1. Appliance Overview
 A high-level summary of your multi-homed Linux server appliance, its purpose, and its role as a gateway/router for the private internal network.
 
-* **Operating System:** Ubuntu Server 24.04 LTS (Noble Numbat)
+* **Operating System:** Ubuntu Server 26.04.1 LTS (Resolute Raccoon)
 * **Hostname:** `server-110`
 * **Primary Roles:**
   * Router & Firewall (UFW + iptables NAT masquerading)
@@ -71,11 +71,21 @@ A high-level summary of your multi-homed Linux server appliance, its purpose, an
 ---
 
 ## 4. Base OS & Netplan Prerequisites
-Before running deployment script replace MAC and ip addresses in "/etc/netplan/00-WAN.yaml"
-and the MAC in "/etc/netplan/01-LAN.yaml" to match what they are assigned in your hypervisor.
+To be deployed on ubuntu 26.04.1 LTS (Resolute Raccoon)
 
-Generate a new SSH key for your user and place it in your "/home/<username>/.shh/AUTHORIZED_KEYS" file.
+Before running deployment script:
+replace MAC and ip address in "/etc/netplan/00-WAN.yaml"
+replace MAC in "/etc/netplan/01-LAN.yaml" to match what they are assigned in your hypervisor.
+
+Ensure you have an SSH key generated and place it in your "/home/<username>/.shh/AUTHORIZED_KEYS" file. as password authentication will be disabled.
+Ensure you are in the sudoers group before proceeding!
+
+Download the DeploymentPackage..tar.gz to your home directory
+tar -zxvf DeploymentPackage.tar.bz
+run DeployPackages.sh
+
 Once deployed SSH will be moved to port 2222. Reconnect on that port to regain access once disconnected.
+
 ---
 
 ## 5. Automated Recovery & Verification
@@ -91,7 +101,6 @@ This appliance includes automated deployment and verification scripts located in
   sudo ./scripts/verify_appliance.sh
   ```
 
-See [`AI_AUDIT.md`](./AI_AUDIT.md) for documentation on how these scripts were generated using AI and audited for accuracy.
 
 ---
 
