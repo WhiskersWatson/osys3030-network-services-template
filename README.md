@@ -36,24 +36,24 @@ A high-level summary of your multi-homed Linux server appliance, its purpose, an
                        |      (Your Appliance)   |
                        +------------+------------+
                                  [ens19]
-                                    | (10.<ID>.0.250/24)
+                                    | (10.110.0.250/24)
                                     |
               +---------------------+--------------------+
               |        Isolated Private VLAN (vmbr5)      |
-              |             10.<ID>.0.0/24               |
+              |             10.110.0.0/24               |
               +---------------------+--------------------+
                                     |
-                                    | (DHCP: 10.<ID>.0.10 - .200)
+                                    | (DHCP: 10.110.0.10 - .200)
                                  [eth0]
                        +------------+------------+
                        |    Alpine Client VM     |
-                       |       (VM 91<ID>)       |
+                       |       (VM 9110)       |
                        +-------------------------+
 ```
 
 | Interface | Network Zone | IP Address / Subnet | Purpose |
 | :--- | :--- | :--- | :--- |
-| `ens18` | WAN / External | `10.20.1.<ID>/23` | Upstream internet & SSH management | SetName ens18
+| `ens18` | WAN / External | `10.20.1.206/23` | Upstream internet & SSH management | SetName ens18
 | `ens19` | LAN / Internal | `10.110.0.250/24` | Default gateway & service binding for clients | SetName:LAN
 
 ---
@@ -62,7 +62,7 @@ A high-level summary of your multi-homed Linux server appliance, its purpose, an
 
 | Directory | Service | Daemon | Listening Ports | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| [`hardening/`](./hardening/) | SSH / Host Security | `sshd` | TCP 22 | Hardened SSH configuration, root restrictions |
+| [`hardening/`](./hardening/) | SSH / Host Security | `sshd` | TCP 2222 | Hardened SSH configuration, root restrictions |
 | [`dns/`](./dns/) | BIND9 DNS | `named` | UDP/TCP 53 | Authoritative for `innovate.lab` & recursive forwarder |
 | [`dhcp/`](./dhcp/) | Kea DHCPv4 | `kea-dhcp4` | UDP 67 | Scoped dynamic IP lease allocation for LAN |
 | [`fw/`](./fw/) | UFW Firewall & NAT | `ufw` / `iptables` | N/A | State-tracking firewall & packet masquerading |
@@ -71,8 +71,11 @@ A high-level summary of your multi-homed Linux server appliance, its purpose, an
 ---
 
 ## 4. Base OS & Netplan Prerequisites
-Document any one-time operating system setup steps, package manager configurations, and your `/etc/netplan/*.yaml` static interface definitions required before services can be installed.
+Before running deployment script replace MAC and ip addresses in "/etc/netplan/00-WAN.yaml"
+and the MAC in "/etc/netplan/01-LAN.yaml" to match what they are assigned in your hypervisor.
 
+Generate a new SSH key for your user and place it in your "/home/<username>/.shh/AUTHORIZED_KEYS" file.
+Once deployed SSH will be moved to port 2222. Reconnect on that port to regain access once disconnected.
 ---
 
 ## 5. Automated Recovery & Verification
