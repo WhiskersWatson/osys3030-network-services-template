@@ -77,7 +77,7 @@ Before running deployment script:
 From the deployment package replace MAC and ip address in "/etc/netplan/00-WAN.yaml"
 From the deployment package replace MAC in "/etc/netplan/01-LAN.yaml" to match what they are assigned in your hypervisor.
 
-Ensure you have an SSH key generated and place it in your "/home/<username>/.shh/AUTHORIZED_KEYS" file. as password authentication will be disabled.
+Ensure you have an SSH key generated and place it in your "/home/\[username\]/.shh/AUTHORIZED_KEYS" file. as password authentication will be disabled.
 Ensure you are in the sudoers group before proceeding!
 Once deployed SSH will be moved to port 2222. Reconnect on that port to regain access once disconnected.
 
