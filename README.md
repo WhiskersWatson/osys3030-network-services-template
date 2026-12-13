@@ -71,30 +71,28 @@ A high-level summary of your multi-homed Linux server appliance, its purpose, an
 ---
 
 ## 4. Base OS & Netplan Prerequisites
-To be deployed on ubuntu 26.04.1 LTS (Resolute Raccoon)
 
+To be deployed on ubuntu 26.04.1 LTS (Resolute Raccoon)
 Before running deployment script:
-replace MAC and ip address in "/etc/netplan/00-WAN.yaml"
-replace MAC in "/etc/netplan/01-LAN.yaml" to match what they are assigned in your hypervisor.
+From the deployment package replace MAC and ip address in "/etc/netplan/00-WAN.yaml"
+From the deployment package replace MAC in "/etc/netplan/01-LAN.yaml" to match what they are assigned in your hypervisor.
 
 Ensure you have an SSH key generated and place it in your "/home/<username>/.shh/AUTHORIZED_KEYS" file. as password authentication will be disabled.
 Ensure you are in the sudoers group before proceeding!
-
-Download the DeploymentPackage..tar.gz to your home directory
-tar -zxvf DeploymentPackage.tar.bz
-run DeployPackages.sh
-
 Once deployed SSH will be moved to port 2222. Reconnect on that port to regain access once disconnected.
 
 ---
 
 ## 5. Automated Recovery & Verification
 
-This appliance includes automated deployment and verification scripts located in [`scripts/`](./scripts/):
+This appliance includes automated deployment and verification scripts located in [`/DeploymentPackage.tar`](.DeploymentPackahe.tar):
 
 * **Deployment / Disaster Recovery:**
   ```bash
-  sudo ./scripts/deploy_appliance.sh
+    cd ~/
+    wget https://github.com/WhiskersWatson/osys3030-network-services-template/raw/refs/heads/main/DeploymentPackage.tar
+    tar -zxvf DeploymentPackage.tar.bz
+    sudo replaceDeployment.sh
   ```
 * **Automated Health Check & Verification:**
   ```bash
