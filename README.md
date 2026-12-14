@@ -1,3 +1,9 @@
+AI DISCLAIMER.
+```Disclaimer
+AI was used to generate the template and test scripts before it was forked.
+Generated test scripts were removed.
+The script in DeploymentPackage.tar is human designed.
+```
 # OSYS3030 - Linux Network Appliance Documentation
 
 > **Student Name:** ....no
@@ -85,7 +91,7 @@ Once deployed SSH will be moved to port 2222. Reconnect on that port to regain a
 
 ## 5. Automated Recovery & Verification
 
-This appliance includes automated deployment and verification scripts located in [`/DeploymentPackage.tar`](.DeploymentPackahe.tar):
+This appliance includes automated deployment and verification scripts located in [`/DeploymentPackage.tar`](/DeploymentPackage.tar):
 
 * **Deployment / Disaster Recovery:**
   ```bash
