@@ -1,12 +1,12 @@
-AI DISCLAIMER.
+#AI DISCLAIMER.
 ```Disclaimer
-AI was used to generate the template and test scripts before it was forked.
+AI was used to generate the pre-forked template and test scripts.
 Generated test scripts were removed.
-The script in DeploymentPackage.tar is human designed.
+The scripts in DeploymentPackage.tar are human designed.
 ```
 # OSYS3030 - Linux Network Appliance Documentation
 
-> **Student Name:** ....no
+
 > **Student ID / VMID:** 110  
 > **Repository:** https://github.com/WhiskersWatson/osys3030-network-services-template/tree/main
 > **Instructor:** Matt Redmond  
@@ -83,7 +83,7 @@ Before running deployment script:
 From the deployment package replace MAC and ip address in "/etc/netplan/00-WAN.yaml"
 From the deployment package replace MAC in "/etc/netplan/01-LAN.yaml" to match what they are assigned in your hypervisor.
 
-Ensure you have an SSH key generated and place it in your "/home/\[username\]/.shh/AUTHORIZED_KEYS" file. as password authentication will be disabled.
+Ensure you have an SSH key generated and place it in your "/home/\[username\]/.shh/authorized_keys" file. as password authentication will be disabled.
 Ensure you are in the sudoers group before proceeding!
 Once deployed SSH will be moved to port 2222. Reconnect on that port to regain access once disconnected.
 
