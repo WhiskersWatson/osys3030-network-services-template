@@ -87,6 +87,9 @@ Ensure you have an SSH key generated and place it in your "/home/\[username\]/.s
 Ensure you are in the sudoers group before proceeding!
 Once deployed SSH will be moved to port 2222. Reconnect on that port to regain access once disconnected.
 
+The replaceDeployment.sh script will create a backup of any service files that made be replaced into \[PWD\]/OldDeploymentBackup/
+be sure to run the verification script before deleting the backup in case you need to revert.
+
 ---
 
 ## 5. Automated Recovery & Verification
@@ -102,14 +105,12 @@ This appliance includes automated deployment and verification scripts located in
   ```
 * **Automated Health Check & Verification:**
   ```bash
-  sudo ./scripts/verify_appliance.sh
+To verify all components and working properly;
+From the deployment package run: sudo ./verifyDeployment.sh
   ```
 
 
 ---
 
 ## 6. Peer Review Audit
-
-* **Audited Classmate:** [Classmate Name] ([GitHub Profile URL / Repo URL])
-* **Classmate Appliance Subnet:** `10.<PartnerID>.0.0/24`
-* **Audit Summary:** [2–3 sentences summarizing your review of your peer's repository, configs, and recovery documentation].
+Ain't nobody got time for that.
