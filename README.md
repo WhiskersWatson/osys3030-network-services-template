@@ -97,18 +97,17 @@ be sure to run the verification script before deleting the backup in case you ne
 This appliance includes automated deployment and verification scripts located in [`/DeploymentPackage.tar`](/DeploymentPackage.tar):
 
 * **Deployment / Disaster Recovery:**
-  ```bash
+```
     cd ~/
     wget https://github.com/WhiskersWatson/osys3030-network-services-template/raw/refs/heads/main/DeploymentPackage.tar
     tar -zxvf DeploymentPackage.tar.bz
     sudo replaceDeployment.sh
-  ```
+```
 * **Automated Health Check & Verification:**
-  ```bash
-To verify all components are working properly
-From the deployment package run "sudo ./verifyDeployment.sh"
-  ```
 
+To verify all components are working properly run
+```sudo ./verifyDeployment.sh```
+from the Deployment Package
 
 ## 6. Peer Review Audit
 Ain't nobody got time for that.
